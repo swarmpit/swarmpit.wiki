@@ -85,7 +85,7 @@ Now it’s the right moment to make a confession. We have created a script in Sw
 
 Navigate to [http://192.168.99.100:888](http://192.168.99.100:888) to view Swarmpit web UI. Note, that you can use IP of any of the created nodes eg. address [http://192.168.99.101:888](http://192.168.99.101:888) would work too. You’ve just seen the ingress load-balancer in action.
 
-Let’s deploy our first own service. One of the cool Swarmpit features is the search in public but also private docker registries. Let’s spin up `topmonks/docker-napp` service. This service simply returns the id of the container the request is served from.
+Let’s deploy our first own service. One of the cool Swarmpit features is the search in public but also private docker registries. Let’s spin up `topmonks/docker-napp` service. This service simply returns the id of the host the request is served from.
 
 On the left, pick the _Services_ item. Click the _New Service_ button
 

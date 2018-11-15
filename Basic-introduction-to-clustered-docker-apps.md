@@ -4,10 +4,10 @@ All good folks already familiar with docker willing to play with the clustered d
 
 ## What you’ll learn
 
-We’ll guide you through the setup and management basics of Docker Swarm using the [Swarmpit](http://www.swarmpit.io) tool. 
+We’ll guide you through the setup and management basics of Docker Swarm using the [Swarmpit](http://www.swarmpit.io) tool.
 
 ## Set Up
-  
+
 You’ll need the following tools installed locally in order to successfully pass the tutorial.
 
 * Docker Community Edition  - [https://www.docker.com/get-started](https://www.docker.com/get-started)
@@ -31,16 +31,16 @@ Quick check the created nodes
 
 You should see similar output as follows
 
-<picture>
+[[/images/tutorial1/docker-machine-ls.png]
 
 Let’s continue with the setup by forming the cluster aka Docker Swarm.
-For this to happen, we need to init the Swarm by creating the first manager node. 
+For this to happen, we need to init the Swarm by creating the first manager node.
 
 First ssh to  _node1_  
 
 `docker-machine ssh node1`
 
-and initialize the cluster. VirtualBox default setup put the node behind the NAT. You need to specify the public IP of your node. In my case it’s _192.168.99.100_ (so be yours most probably). 
+and initialize the cluster. VirtualBox default setup put the node behind the NAT. You need to specify the public IP of your node. In my case it’s _192.168.99.100_ (so be yours most probably).
 
 `docker swarm init --advertise-addr 192.168.99.100`
 
@@ -54,7 +54,7 @@ and run the copied command (your token is different of course)
 
 `docker swarm join --token SWMTKN-1-13kekibfmji54pd2a2hwos2d5vrk1cbbna30r16i2iro1cx49f-3sdqqs3wh3ot6u8yq40lwmv59 192.168.99.100:2377`
 
-Repeat the same for the _node3_. 
+Repeat the same for the _node3_.
 
 If you ssh to the _node1_  again, you should be able to see the status of the cluster.
 
@@ -62,20 +62,20 @@ If you ssh to the _node1_  again, you should be able to see the status of the cl
 
 \<picture 3\>
 
-From now on, you would be able to control the cluster using the command line. You will find out very soon how tedious task it’s. That’s where our Swarmpit and it’s beautiful web UI comes into play. It’s deployed as docker app running directly in the cluster. Installation is thus easy. 
+From now on, you would be able to control the cluster using the command line. You will find out very soon how tedious task it’s. That’s where our Swarmpit and it’s beautiful web UI comes into play. It’s deployed as docker app running directly in the cluster. Installation is thus easy.
 Stay on the _node1_ and run
 
 `git clone https://github.com/swarmpit/swarmpit`
 
 and
-  
+
 `docker stack deploy -c swarmpit/docker-compose.yml swarmpit`
 
 Check the service is installed ok and started. It might take a minute, so be patient.
 
 `docker service ls`
 
-And if you see the following, you’re good to go. Grab your favourite cookie as a small reward. 
+And if you see the following, you’re good to go. Grab your favourite cookie as a small reward.
 
 \<picture 4\>
 
@@ -85,17 +85,17 @@ Now it’s the right moment to make a confession. We have created a script in Sw
 
 Navigate to [http://192.168.99.100:888](http://192.168.99.100:888) to view Swarmpit web UI. Note, that you can use IP of any of the created nodes eg. address [http://192.168.99.101:888](http://192.168.99.101:888) would work too. You’ve just seen the ingress load-balancer in action.
 
-Let’s deploy our first own service. One of the cool Swarmpit features is the search in public but also private docker registries. Let’s spin up `topmonks/docker-napp` service. This service simply returns the id of the container the request is served from. 
+Let’s deploy our first own service. One of the cool Swarmpit features is the search in public but also private docker registries. Let’s spin up `topmonks/docker-napp` service. This service simply returns the id of the container the request is served from.
 
 On the left, pick the _Services_ item. Click the _New Service_ button
-  
-\<picture\>
-
-Find the _topmonks/docker-napp_ in the public repositories. 
 
 \<picture\>
 
-Provide the necessary details e.g. the service name. Another interesting parameter is the number of **replicas** of the service. Note you can have as many replicas as needed. Docker swarm is trying to distribute the replicas among the cluster meaning you can have more than 1 replica on the same node. Another important detail is the setup of the port published out of the swarm. We export the container port _8080_ to port _9999_ .The mode will be _ingress_ , so the published port _9999_ will be accessible on all nodes (even those without the service replica). 
+Find the _topmonks/docker-napp_ in the public repositories.
+
+\<picture\>
+
+Provide the necessary details e.g. the service name. Another interesting parameter is the number of **replicas** of the service. Note you can have as many replicas as needed. Docker swarm is trying to distribute the replicas among the cluster meaning you can have more than 1 replica on the same node. Another important detail is the setup of the port published out of the swarm. We export the container port _8080_ to port _9999_ .The mode will be _ingress_ , so the published port _9999_ will be accessible on all nodes (even those without the service replica).
 
 \<picture\>
 
@@ -111,6 +111,6 @@ Try to access the service couple of times to see, how the load-balancer distribu
 
 \<picture\>
 
-Here is the task for you: Go to Swarmpit UI and try to drain the _node3_ (effectively causing replicas to be moved to the remaining active nodes). Your service should be running solely on the _node2_ in two replicas. 
+Here is the task for you: Go to Swarmpit UI and try to drain the _node3_ (effectively causing replicas to be moved to the remaining active nodes). Your service should be running solely on the _node2_ in two replicas.
 
 Alright, enough for today. These were your first steps in the world of scalable services built on top docker. Other tutorials will guide you through more advanced topics. Stay tuned.

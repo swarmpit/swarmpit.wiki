@@ -111,6 +111,10 @@ Try to access the service couple of times to see, how the load-balancer distribu
 
 [[/images/tutorial1/curl-service.png]]
 
-Here is the task for you: Go to Swarmpit UI and try to drain the `node3` (effectively causing replicas to be moved to the remaining active nodes). Your service should be running solely on the `node2` in two replicas.
+Here is the task for you: Go to the Swarmpit UI and try to drain the `node3` (effectively causing replicas to be moved to the remaining active nodes). Your service should be running solely on the `node2` in two replicas.
+
+[[/images/tutorial1/node-drain.png]]
+
+[[/images/tutorial1/service-same-node.png]]
 
 Alright, enough for today. These were your first steps in the world of scalable services built on top docker. Other tutorials will guide you through more advanced topics. Stay tuned.

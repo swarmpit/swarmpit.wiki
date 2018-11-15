@@ -31,7 +31,7 @@ Quick check the created nodes
 
 You should see similar output as follows
 
-[[/images/tutorial1/docker-machine-ls.png]
+[[/images/tutorial1/docker-machine-ls.png]]
 
 Let’s continue with the setup by forming the cluster aka Docker Swarm.
 For this to happen, we need to init the Swarm by creating the first manager node.
@@ -44,7 +44,7 @@ and initialize the cluster. VirtualBox default setup put the node behind the NAT
 
 `docker swarm init --advertise-addr 192.168.99.100`
 
-\<picture 2\>
+[[/images/tutorial1/docker-swarm-init.png]]
 
 The output of the command is another command, which you need to copy-paste and run on the remaining nodes. This will make them to join the initialised cluster as workers.  Let’s do it
 
@@ -60,7 +60,7 @@ If you ssh to the _node1_  again, you should be able to see the status of the cl
 
 `docker node ls`
 
-\<picture 3\>
+[[/images/tutorial1/docker-node-ls.png]]
 
 From now on, you would be able to control the cluster using the command line. You will find out very soon how tedious task it’s. That’s where our Swarmpit and it’s beautiful web UI comes into play. It’s deployed as docker app running directly in the cluster. Installation is thus easy.
 Stay on the _node1_ and run
@@ -77,7 +77,7 @@ Check the service is installed ok and started. It might take a minute, so be pat
 
 And if you see the following, you’re good to go. Grab your favourite cookie as a small reward.
 
-\<picture 4\>
+[[/images/tutorial1/docker-service-ls.png]]
 
 Now it’s the right moment to make a confession. We have created a script in Swarmpit automating exactly what you’ve done so far.  But hey, it’s not bad to know what’s going on under the hood. You can find the script in [https://github.com/swarmpit/tooling](https://github.com/swarmpit/tooling) repo. For the sake of completeness, the command would be
 
@@ -89,27 +89,27 @@ Let’s deploy our first own service. One of the cool Swarmpit features is the s
 
 On the left, pick the _Services_ item. Click the _New Service_ button
 
-\<picture\>
+[[/images/tutorial1/new-service-open.png]]
 
 Find the _topmonks/docker-napp_ in the public repositories.
 
-\<picture\>
+[[/images/tutorial1/new-service-find.png]]
 
 Provide the necessary details e.g. the service name. Another interesting parameter is the number of **replicas** of the service. Note you can have as many replicas as needed. Docker swarm is trying to distribute the replicas among the cluster meaning you can have more than 1 replica on the same node. Another important detail is the setup of the port published out of the swarm. We export the container port _8080_ to port _9999_ .The mode will be _ingress_ , so the published port _9999_ will be accessible on all nodes (even those without the service replica).
 
-\<picture\>
+[[/images/tutorial1/new-service-details.png]]
 
 Also note, that docker swarm can distribute the service replicas anywhere even on manager nodes. Usually you want manager nodes to be dedicated for cluster orchestration work. Use the following option to restrict the service to worker nodes only.
 
-\<picture\>
+[[/images/tutorial1/new-service-placement.png]]
 
 After a while you should see your service running in 2 replicas in your cluster.
 
-\<picture\>
+[[/images/tutorial1/service-running.png]]
 
 Try to access the service couple of times to see, how the load-balancer distributes evenly the incoming requests to target nodes within the cluster.
 
-\<picture\>
+[[/images/tutorial1/curl-service.png]]
 
 Here is the task for you: Go to Swarmpit UI and try to drain the _node3_ (effectively causing replicas to be moved to the remaining active nodes). Your service should be running solely on the _node2_ in two replicas.
 

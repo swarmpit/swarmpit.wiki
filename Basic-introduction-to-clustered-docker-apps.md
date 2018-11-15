@@ -111,9 +111,11 @@ Try to access the service couple of times to see, how the load-balancer distribu
 
 [[/images/tutorial1/curl-service.png]]
 
-Here is the task for you: Go to the Swarmpit UI and try to drain the `node3` (effectively causing replicas to be moved to the remaining active nodes). Your service should be running solely on the `node2` in two replicas.
+Here is the task for you: Go to the Swarmpit UI and try to drain the `node3` (effectively causing replicas to be moved to the remaining active nodes).
 
 [[/images/tutorial1/node-drain.png]]
+
+Your service should be running solely on the `node2` in two replicas.
 
 [[/images/tutorial1/service-same-node.png]]
 

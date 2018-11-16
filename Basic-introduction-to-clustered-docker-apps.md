@@ -83,7 +83,7 @@ Now it’s the right moment to make a confession. We have created a script in Sw
 
 `infrastructure/virtualbox/swarm-create.sh 1 2`
 
-Navigate to [http://192.168.99.100:888](http://192.168.99.100:888) to view Swarmpit web UI. Note, that you can use IP of any of the created nodes eg. address [http://192.168.99.101:888](http://192.168.99.101:888) would work too. You’ve just seen the ingress load-balancer in action.
+Navigate to [http://192.168.99.100:888](http://192.168.99.100:888) to view Swarmpit web UI. Note, that you can use IP of any of the created nodes eg. address [http://192.168.99.101:888](http://192.168.99.101:888) would work too. This is thanks to the `ingress` load-balancer running in you cluster by default.
 
 Let’s deploy our first own service. One of the cool Swarmpit features is the search in public but also private docker registries. Let’s spin up `topmonks/docker-napp` service. This service simply returns the id of the host the request is served from.
 
@@ -95,7 +95,7 @@ Find the _topmonks/docker-napp_ in the public repositories.
 
 [[/images/tutorial1/new-service-find.png]]
 
-Provide the necessary details e.g. the service name. Another interesting parameter is the number of **replicas** of the service. Note you can have as many replicas as needed. Docker swarm is trying to distribute the replicas among the cluster meaning you can have more than 1 replica on the same node. Another important detail is the setup of the port published out of the swarm. We export the container port `8080` to port `9999` .The mode will be `ingress` , so the published port `9999` will be accessible on all nodes (even those without the service replica).
+Provide the necessary details e.g. the service name. Another interesting parameter is the number of **replicas** of the service. Note you can have as many replicas as needed. Docker swarm is trying to distribute the replicas among the cluster meaning you can have more than 1 replica on the same node. Another important detail is the setup of the port published out of the swarm. We export the container port `8080` to port `9999` .The mode will be `ingress` , so the published port `9999` will be accessible on all nodes (even those not hosting the service replica directly).
 
 [[/images/tutorial1/new-service-details.png]]
 
@@ -111,7 +111,7 @@ Try to access the service couple of times to see, how the load-balancer distribu
 
 [[/images/tutorial1/curl-service.png]]
 
-Here is the task for you: Go to the Swarmpit UI and try to drain the `node3` (effectively causing replicas to be moved to the remaining active nodes).
+Here is the last task for you. Go to the Swarmpit UI and try to drain the `node3`. This action effectively causes replicas to be moved to the remaining active nodes.
 
 [[/images/tutorial1/node-drain.png]]
 

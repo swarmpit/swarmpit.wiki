@@ -1,19 +1,19 @@
 ## Who is this tutorial for
 
-All good folks already familiar with docker willing to play with the clustered docker environment for the first time.
+All good folks already familiar with docker willing to play with the clustered docker environment for the first time. It'll take approximately 30 minutes of your precious time. 
 
 ## What you’ll learn
 
 We’ll guide you through the setup and management basics of Docker Swarm using the [Swarmpit](http://www.swarmpit.io) tool.
 
-## Set Up
+## Prerequisities
 
 You’ll need the following tools installed locally in order to successfully pass the tutorial.
 
 * Docker Community Edition  - [https://www.docker.com/get-started](https://www.docker.com/get-started)
 * VirtualBox - [https://www.virtualbox.org/wiki/Downloads](https://www.virtualbox.org/wiki/Downloads)
 
-## Environment setup
+## Cluster setup
 
 First we going to spin up a bunch of local virtual machines representing the physical nodes. Docker Swarm relies on two types of nodes - managers and workers. We’re going to create 1 manager and 2 worker nodes for the sake of simplicity (and also to save your precious hardware resources). You’re of course free to create as much nodes as you wish.
 
@@ -40,7 +40,7 @@ First ssh to  `node1`
 
 `docker-machine ssh node1`
 
-and initialize the cluster. VirtualBox default setup put the node behind the NAT. You need to specify the public IP of your node. In my case it’s `192.168.99.100` (so be yours most probably).
+and initialize the cluster. VirtualBox default setup put the node behind the NAT. You need to specify the public IP of your node. In our case it’s `192.168.99.100` (so be yours most probably).
 
 `docker swarm init --advertise-addr 192.168.99.100`
 
@@ -84,6 +84,8 @@ Now it’s the right moment to make a confession. We have created a script in Sw
 `infrastructure/virtualbox/swarm-create.sh 1 2`
 
 Navigate to [http://192.168.99.100:888](http://192.168.99.100:888) to view Swarmpit web UI. Note, that you can use IP of any of the created nodes eg. address [http://192.168.99.101:888](http://192.168.99.101:888) would work too. This is thanks to the `ingress` load-balancer running in you cluster by default.
+
+## Service deployment
 
 Let’s deploy our first own service. One of the cool Swarmpit features is the search in public but also private docker registries. Let’s spin up `topmonks/docker-napp` service. This service simply returns the id of the host the request is served from.
 

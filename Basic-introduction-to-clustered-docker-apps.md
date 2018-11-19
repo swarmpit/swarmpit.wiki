@@ -121,4 +121,4 @@ Your service should be running solely on the `node2` in two replicas.
 
 [[/images/tutorial1/service-same-node.png]]
 
-Alright, enough for today. These were your first steps in the world of scalable services built on top docker. Other tutorials will guide you through more advanced topics. Stay tuned.
+Alright, enough for today. These were your first steps in the world of scalable services built on top of docker. Other tutorials will guide you through more advanced topics. Stay tuned.
